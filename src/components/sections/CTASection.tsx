@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Zap, ExternalLink } from "lucide-react";
 import AnimateIn from "@/components/ui/AnimateIn";
@@ -48,7 +48,7 @@ export default function CTASection() {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <a
-                href={import.meta.env.VITE_ADMIN_URL ?? "http://localhost:5173"}
+                href={import.meta.env.VITE_ADMIN_URL ?? "https://vendor-hub-admin.vercel.app"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-semibold text-slate-300 border border-white/[0.1] rounded-xl hover:bg-white/[0.04] hover:text-white transition-all"

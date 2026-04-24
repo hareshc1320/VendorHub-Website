@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ChangeEvent } from "react";
+﻿import { useState, type FormEvent, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Eye, EyeOff, ArrowRight, AlertCircle, CheckCircle2 } from "lucide-react";
@@ -28,7 +28,7 @@ export default function RegisterPage() {
     setLoading(true); setError(null);
     try {
       await register(form);
-      window.location.href = import.meta.env.VITE_ADMIN_URL ?? "http://localhost:5173";
+      window.location.href = import.meta.env.VITE_ADMIN_URL ?? "https://vendor-hub-admin.vercel.app";
     }
     catch (err) { setError(err instanceof Error ? err.message : "Registration failed"); }
     finally { setLoading(false); }

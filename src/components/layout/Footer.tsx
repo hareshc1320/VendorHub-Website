@@ -1,11 +1,11 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { Github, Twitter, Linkedin } from "lucide-react";
 
 const links = {
   Product: [
     { label: "Features",  to: "/features" },
     { label: "Pricing",   to: "/pricing" },
-    { label: "Dashboard", to: import.meta.env.VITE_ADMIN_URL ?? "http://localhost:5173" },
+    { label: "Dashboard", to: import.meta.env.VITE_ADMIN_URL ?? "https://vendor-hub-admin.vercel.app" },
   ],
   Company: [
     { label: "About",   to: "/about"   },

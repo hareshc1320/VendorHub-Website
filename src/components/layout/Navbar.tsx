@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -68,7 +68,7 @@ export default function Navbar() {
             {user ? (
               <>
                 <span className="text-sm text-slate-400">Hi, {user.full_name?.split(" ")[0]}</span>
-                <a href={import.meta.env.VITE_ADMIN_URL ?? "http://localhost:5173"} className="px-4 py-2 text-sm font-semibold text-white rounded-xl btn-primary">
+                <a href={import.meta.env.VITE_ADMIN_URL ?? "https://vendor-hub-admin.vercel.app"} className="px-4 py-2 text-sm font-semibold text-white rounded-xl btn-primary">
                   Dashboard →
                 </a>
                 <button onClick={logout} className="text-sm text-slate-500 hover:text-slate-300 transition-colors">
@@ -78,7 +78,7 @@ export default function Navbar() {
             ) : (
               <>
                 <a
-                  href={import.meta.env.VITE_ADMIN_URL ?? "http://localhost:5173"}
+                  href={import.meta.env.VITE_ADMIN_URL ?? "https://vendor-hub-admin.vercel.app"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors px-3 py-2"
@@ -123,13 +123,13 @@ export default function Navbar() {
               ))}
               <div className="pt-3 border-t border-white/[0.06] space-y-2">
                 {user ? (
-                  <a href={import.meta.env.VITE_ADMIN_URL ?? "http://localhost:5173"} className="block px-4 py-3 text-center text-sm font-semibold text-white rounded-xl btn-primary">
+                  <a href={import.meta.env.VITE_ADMIN_URL ?? "https://vendor-hub-admin.vercel.app"} className="block px-4 py-3 text-center text-sm font-semibold text-white rounded-xl btn-primary">
                     Go to Dashboard
                   </a>
                 ) : (
                   <>
                     <a
-                      href={import.meta.env.VITE_ADMIN_URL ?? "http://localhost:5173"}
+                      href={import.meta.env.VITE_ADMIN_URL ?? "https://vendor-hub-admin.vercel.app"}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-emerald-400 border border-emerald-500/30 rounded-xl hover:bg-emerald-500/10 transition-colors"

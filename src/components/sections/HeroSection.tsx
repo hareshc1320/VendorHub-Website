@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -6,7 +6,7 @@ import {
   Settings, Search, Bell, LogOut, LayoutDashboard, ChevronLeft, ExternalLink,
 } from "lucide-react";
 
-const ADMIN_URL = import.meta.env.VITE_ADMIN_URL ?? "http://localhost:5173";
+const ADMIN_URL = import.meta.env.VITE_ADMIN_URL ?? "https://vendor-hub-admin.vercel.app";
 
 /* ─── Mockup tab view components ───────────────────────────────── */
 function DashboardView() {

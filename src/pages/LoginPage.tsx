@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+﻿import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Eye, EyeOff, ArrowRight, AlertCircle, TrendingUp, ShoppingCart, Users } from "lucide-react";
@@ -23,7 +23,7 @@ export default function LoginPage() {
     setLoading(true); setError(null);
     try {
       await login(email, password);
-      window.location.href = import.meta.env.VITE_ADMIN_URL ?? "http://localhost:5173";
+      window.location.href = import.meta.env.VITE_ADMIN_URL ?? "https://vendor-hub-admin.vercel.app";
     }
     catch (err) { setError(err instanceof Error ? err.message : "Login failed"); }
     finally { setLoading(false); }
