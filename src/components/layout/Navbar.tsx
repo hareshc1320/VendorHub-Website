@@ -77,6 +77,15 @@ export default function Navbar() {
               </>
             ) : (
               <>
+                <a
+                  href={import.meta.env.VITE_ADMIN_URL ?? "http://localhost:5173"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors px-3 py-2"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Live Demo
+                </a>
                 <Link to="/login" className="text-sm font-medium text-slate-400 hover:text-white transition-colors px-3 py-2">
                   Sign in
                 </Link>
@@ -119,6 +128,15 @@ export default function Navbar() {
                   </a>
                 ) : (
                   <>
+                    <a
+                      href={import.meta.env.VITE_ADMIN_URL ?? "http://localhost:5173"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-emerald-400 border border-emerald-500/30 rounded-xl hover:bg-emerald-500/10 transition-colors"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      Live Demo
+                    </a>
                     <Link to="/login" className="block px-4 py-2.5 text-center text-sm font-medium text-slate-400 border border-white/[0.08] rounded-xl hover:bg-white/[0.04] transition-colors">
                       Sign in
                     </Link>

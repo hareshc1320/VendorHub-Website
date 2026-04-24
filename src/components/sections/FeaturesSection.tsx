@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Package, ShoppingCart, Users, TrendingUp, Bell, Shield, BarChart3, Settings2 } from "lucide-react";
 import AnimateIn from "@/components/ui/AnimateIn";
 
@@ -60,13 +61,57 @@ const features = [
   },
 ];
 
+function TiltCard({ f, index }: { f: (typeof features)[0]; index: number }) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [glowPos, setGlowPos] = useState({ x: 50, y: 50 });
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({ x: (py - 0.5) * 12, y: -(px - 0.5) * 12 });
+    setGlowPos({ x: px * 100, y: py * 100 });
+  }
+
+  function handleMouseLeave() {
+    setTilt({ x: 0, y: 0 });
+    setGlowPos({ x: 50, y: 50 });
+  }
+
+  return (
+    <AnimateIn delay={index * 0.06}>
+      <div
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          transform: `perspective(600px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+          transition: tilt.x === 0 ? "transform 0.5s ease" : "transform 0.1s ease",
+        }}
+        className="relative card-border-hover rounded-2xl p-5 h-full overflow-hidden cursor-default"
+      >
+        {/* Mouse-follow glow */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-2xl"
+          style={{
+            background: `radial-gradient(circle at ${glowPos.x}% ${glowPos.y}%, rgba(99,102,241,0.08) 0%, transparent 60%)`,
+          }}
+        />
+        <div className={`w-10 h-10 rounded-xl ${f.glow} border flex items-center justify-center mb-4`}>
+          <f.icon className={`w-5 h-5 ${f.color}`} />
+        </div>
+        <h3 className="text-sm font-bold text-white mb-2">{f.title}</h3>
+        <p className="text-xs text-slate-500 leading-relaxed">{f.desc}</p>
+      </div>
+    </AnimateIn>
+  );
+}
+
 export default function FeaturesSection() {
   return (
     <section className="py-24 bg-[#050508] relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <AnimateIn className="text-center mb-16">
           <span className="inline-block px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/25 text-xs font-semibold text-blue-400 mb-4">
             Everything you need
@@ -80,18 +125,9 @@ export default function FeaturesSection() {
           </p>
         </AnimateIn>
 
-        {/* Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {features.map((f, i) => (
-            <AnimateIn key={f.title} delay={i * 0.06}>
-              <div className="card-border-hover rounded-2xl p-5 h-full">
-                <div className={`w-10 h-10 rounded-xl ${f.glow} border flex items-center justify-center mb-4`}>
-                  <f.icon className={`w-5 h-5 ${f.color}`} />
-                </div>
-                <h3 className="text-sm font-bold text-white mb-2">{f.title}</h3>
-                <p className="text-xs text-slate-500 leading-relaxed">{f.desc}</p>
-              </div>
-            </AnimateIn>
+            <TiltCard key={f.title} f={f} index={i} />
           ))}
         </div>
       </div>

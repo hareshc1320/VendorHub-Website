@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import AnimateIn from "@/components/ui/AnimateIn";
 
 const testimonials = [
@@ -27,11 +28,49 @@ const testimonials = [
   },
 ];
 
+function TestimonialCard({ t }: { t: (typeof testimonials)[0] }) {
+  return (
+    <div className="w-80 shrink-0 card-border-hover rounded-2xl p-6 flex flex-col mx-2">
+      <div className="flex gap-0.5 text-yellow-400 text-sm mb-4">{"★★★★★"}</div>
+      <p className="text-sm text-slate-400 leading-relaxed flex-1 mb-5">"{t.text}"</p>
+      <div className="flex items-center gap-3 pt-4 border-t border-white/[0.06]">
+        <div className={`w-9 h-9 rounded-full ${t.color} flex items-center justify-center text-white text-xs font-bold shrink-0`}>
+          {t.avatar}
+        </div>
+        <div>
+          <p className="text-sm font-semibold text-white">{t.name}</p>
+          <p className="text-xs text-slate-600">{t.role}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MarqueeRow({ items, reverse = false }: { items: typeof testimonials; reverse?: boolean }) {
+  const doubled = [...items, ...items];
+  return (
+    <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+      <motion.div
+        className="flex"
+        animate={{ x: reverse ? ["0%", "50%"] : ["0%", "-50%"] }}
+        transition={{ duration: 32, ease: "linear", repeat: Infinity }}
+      >
+        {doubled.map((t, i) => (
+          <TestimonialCard key={`${t.name}-${i}`} t={t} />
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
 export default function TestimonialsSection() {
+  const row1 = testimonials.slice(0, 3);
+  const row2 = testimonials.slice(3, 6);
+
   return (
     <section className="py-24 bg-[#050508] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimateIn className="text-center mb-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
+        <AnimateIn className="text-center">
           <span className="inline-block px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-semibold text-emerald-400 mb-4">
             Vendor stories
           </span>
@@ -43,27 +82,11 @@ export default function TestimonialsSection() {
             Real vendors, real results. Here's what they say.
           </p>
         </AnimateIn>
+      </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {testimonials.map((t, i) => (
-            <AnimateIn key={t.name} delay={i * 0.07}>
-              <div className="card-border-hover rounded-2xl p-6 h-full flex flex-col">
-                {/* Stars */}
-                <div className="flex gap-0.5 text-yellow-400 text-sm mb-4">{"★★★★★"}</div>
-                <p className="text-sm text-slate-400 leading-relaxed flex-1 mb-5">"{t.text}"</p>
-                <div className="flex items-center gap-3 pt-4 border-t border-white/[0.06]">
-                  <div className={`w-9 h-9 rounded-full ${t.color} flex items-center justify-center text-white text-xs font-bold shrink-0`}>
-                    {t.avatar}
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-white">{t.name}</p>
-                    <p className="text-xs text-slate-600">{t.role}</p>
-                  </div>
-                </div>
-              </div>
-            </AnimateIn>
-          ))}
-        </div>
+      <div className="space-y-4">
+        <MarqueeRow items={row1} />
+        <MarqueeRow items={row2} reverse />
       </div>
     </section>
   );

@@ -70,7 +70,23 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+        {/* Trust badges */}
+        <div className="pt-8 pb-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-white/[0.06]">
+          {[
+            { icon: "🔒", label: "SSL Secured"        },
+            { icon: "⚡", label: "99.9% Uptime"       },
+            { icon: "💰", label: "30-Day Money Back"  },
+            { icon: "🛟", label: "24/7 Support"       },
+            { icon: "🔄", label: "Free Updates"       },
+          ].map(b => (
+            <div key={b.label} className="flex items-center gap-1.5">
+              <span className="text-sm">{b.icon}</span>
+              <span className="text-xs text-slate-600 font-medium">{b.label}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-slate-700">© {new Date().getFullYear()} VendorHub. All rights reserved.</p>
           <p className="text-xs text-slate-700">Built for modern vendors</p>
         </div>
